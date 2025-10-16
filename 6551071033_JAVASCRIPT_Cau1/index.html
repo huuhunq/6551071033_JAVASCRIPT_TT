@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS DOM paragraph style</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  </head>
+  <body>
+    <h2>Biến đổi</h2>
+    <p id="text">Bùi Hữu Hùng</p>
+    <div>
+      <button id="jsstyle">Style</button>
+    </div>
+    <script>
+      $(document).ready(function () {
+        $("#jsstyle").click(function () {
+          $("#text").css({
+            "font-size": "30px",
+            "font-family": "Arial",
+            color: "green",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

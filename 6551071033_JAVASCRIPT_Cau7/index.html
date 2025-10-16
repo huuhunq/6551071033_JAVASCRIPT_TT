@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      h1 {
+        color: blue;
+      }
+    </style>
+    <title>Chuyển hướng đến đường link</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <h1>Nhập đường link và nhấn "Submit" để chuyển hướng:</h1>
+    <form id="linkForm">
+      <input
+        type="text"
+        id="linkInput"
+        placeholder="Nhập đường link cần chuyển"
+      />
+      <br />
+      <button type="submit" style="background-color: blanchedalmond">
+        Submit
+      </button>
+    </form>
+    <script>
+      $(document).ready(function () {
+        $("#linkForm").submit(function (event) {
+          event.preventDefault();
+          let link = $("#linkInput").val().trim();
+          if (link === "") {
+            alert("Vui lòng nhập đường link.");
+            return;
+          }
+          let confirmlink = window.confirm(
+            "Bạn có muốn chuyển link này không."
+          );
+          if (confirmlink) {
+            window.location.href = link;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

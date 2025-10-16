@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      h2 {
+        color: blue;
+      }
+    </style>
+    <title>May tinh</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <h2>Máy tính cầm tay</h2>
+    <input type="number" id="num1" placeholder="Số 1" />
+    <input type="number" id="num2" placeholder="Số 2" />
+    <br />
+
+    <button class="op" data-op="+">+</button>
+    <button class="op" data-op="-">-</button>
+    <button class="op" data-op="*">*</button>
+    <button class="op" data-op="/">/</button>
+    <button class="op" data-op="^">^</button>
+
+    <br />
+    Kết quả: <input type="text" id="result" readonly />
+
+    <script>
+      $(document).ready(function () {
+        $(".op").click(function () {
+          let num1 = parseFloat($("#num1").val());
+          let num2 = parseFloat($("#num2").val());
+          let operator = $(this).data("op");
+          let kq;
+
+          if (isNaN(num1) || isNaN(num2)) {
+            alert("Vui lòng nhập đầy đủ 2 số.");
+            return;
+          }
+
+          if (operator === "+") kq = num1 + num2;
+          else if (operator === "-") kq = num1 - num2;
+          else if (operator === "*") kq = num1 * num2;
+          else if (operator === "/")
+            kq = num2 !== 0 ? num1 / num2 : "Lỗi chia 0";
+          else if (operator === "^") kq = Math.pow(num1, num2);
+
+          $("#result").val(kq);
+        });
+      });
+    </script>
+  </body>
+</html>

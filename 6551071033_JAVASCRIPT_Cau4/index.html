@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        margin: 30px;
+      }
+      h2 {
+        color: blue;
+      }
+    </style>
+    <meta charset="utf-8" />
+    <title>Remove items from a dropdown list</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  </head>
+  <body>
+    <h2>Chọn màu cần xóa</h2>
+    <form>
+      <select id="colorSelect" style="background-color: blanchedalmond">
+        <option value="huhu" style="background-color: red; color: white">
+          Red
+        </option>
+        <option value="hihi" style="background-color: green; color: white">
+          Green
+        </option>
+        <option value="hoho" style="background-color: white">White</option>
+        <option value="haha" style="background-color: black; color: white">
+          Black
+        </option>
+      </select>
+      <br />
+      <input
+        type="button"
+        id="removecolor"
+        value="Select and Remove"
+        style="background-color: blue; color: white"
+      />
+    </form>
+
+    <script>
+      $(document).ready(function () {
+        $("#removecolor").click(function () {
+          let selectedValue = $("#colorSelect").val();
+
+          $("#colorSelect option[value='" + selectedValue + "']").remove();
+        });
+      });
+    </script>
+  </body>
+</html>

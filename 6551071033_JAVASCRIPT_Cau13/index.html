@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <h2>Nhập mật khẩu</h2>
+    <div class="password-show-card">
+      <input
+        type="password"
+        class="input-control"
+        placeholder="Enter Password"
+      />
+      <i class="fa fa-eye password-show"></i>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $(".password-show").on("click", function () {
+          let $input = $(this).siblings(".input-control");
+          let currentType = $input.attr("type");
+
+          if (currentType === "password") {
+            $input.attr("type", "text");
+            $(this).removeClass("fa-eye").addClass("fa-eye-slash");
+          } else {
+            $input.attr("type", "password");
+            $(this).removeClass("fa-eye-slash").addClass("fa-eye");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

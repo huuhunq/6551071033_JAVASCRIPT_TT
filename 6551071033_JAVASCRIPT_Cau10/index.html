@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Máy tính đơn giản</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        width: 220px;
+        margin: 50px auto;
+      }
+
+      #calculator {
+        border: 1px solid #ccc;
+        padding: 15px;
+        background: #ddd;
+        box-shadow: 3px 3px 10px #aaa;
+        border-radius: 5px;
+      }
+
+      #display {
+        width: 100%;
+        height: 40px;
+        font-size: 20px;
+        margin-bottom: 12px;
+        padding: 5px 10px;
+        text-align: right;
+        border-radius: 3px;
+        border: 1px solid #bbb;
+        box-sizing: border-box;
+        background: white;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 50px);
+        grid-template-rows: repeat(4, 40px);
+        gap: 5px;
+        justify-content: center;
+      }
+
+      .button {
+        background: #f0f0f0;
+        border: 2px solid #bbb;
+        border-radius: 4px;
+        box-shadow: 1px 1px 3px #aaa inset;
+        font-size: 18px;
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.1s ease-in-out;
+      }
+
+      .button:hover {
+        background: #ddd;
+        box-shadow: 2px 2px 5px #888 inset;
+      }
+
+      .button:active {
+        background: #bbb;
+        box-shadow: inset 1px 1px 2px #666;
+        transform: translateY(1px);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="calculator">
+      <input type="text" id="display" readonly />
+
+      <div class="buttons">
+        <div class="button">1</div>
+        <div class="button">2</div>
+        <div class="button">3</div>
+        <div class="button">+</div>
+
+        <div class="button">4</div>
+        <div class="button">5</div>
+        <div class="button">6</div>
+        <div class="button">-</div>
+
+        <div class="button">7</div>
+        <div class="button">8</div>
+        <div class="button">9</div>
+        <div class="button">x</div>
+
+        <div class="button">C</div>
+        <div class="button">0</div>
+        <div class="button">=</div>
+        <div class="button">/</div>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        let display = $("#display");
+
+        $(".button").on("click", function () {
+          let val = $(this).text();
+
+          if (val === "C") {
+            display.val("");
+            return;
+          }
+
+          if (val === "=") {
+            let expr = display.val();
+
+            expr = expr.replace(/x/g, "*");
+
+            let regex = /^(-?\d+)([+\-*/])(-?\d+)$/;
+            let match = expr.match(regex);
+
+            if (match) {
+              let num1 = parseFloat(match[1]);
+              let operator = match[2];
+              let num2 = parseFloat(match[3]);
+
+              let result;
+              switch (operator) {
+                case "+":
+                  result = num1 + num2;
+                  break;
+                case "-":
+                  result = num1 - num2;
+                  break;
+                case "*":
+                  result = num1 * num2;
+                  break;
+                case "/":
+                  if (num2 === 0) {
+                    alert("Không thể chia cho 0");
+                    return;
+                  }
+                  result = num1 / num2;
+                  break;
+              }
+
+              display.val(result);
+            } else {
+              alert("Biểu thức không hợp lệ. Ví dụ: 3+5");
+            }
+
+            return;
+          }
+
+          display.val(display.val() + val);
+        });
+      });
+    </script>
+  </body>
+</html>

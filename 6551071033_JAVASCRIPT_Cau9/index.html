@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        margin: 20px;
+      }
+      form {
+        border: 2px solid blue;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 0 auto;
+        width: 420px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+      }
+      input[type="text"],
+      select {
+        width: 250px;
+        padding: 5px;
+      }
+      #error-message {
+        color: red;
+        margin-top: 10px;
+      }
+      h2 {
+        color: blue;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="personalInform">
+      <h2>Personal Information</h2>
+      <label>Enter name: * <input type="text" id="name" /></label>
+      <label
+        >Sex: * <input type="radio" name="gender" value="male" /> Male
+        <input type="radio" name="gender" value="female" /> Female
+      </label>
+      <label>Enter email address: * <input type="text" id="email" /></label>
+      <label
+        >Enter birthday (MM/DD/YYYY): * <input type="text" id="birthday"
+      /></label>
+      <label
+        >Enter street address (line 1): * <input type="text" id="address"
+      /></label>
+      <label>Enter city: * <input type="text" id="city" /></label>
+      <label
+        >Select a region: *
+        <select id="region">
+          <option value="">--Select--</option>
+          <option>North</option>
+          <option>Central</option>
+          <option>South</option>
+        </select>
+      </label>
+      <label
+        >Enter 5-digit ZIP code: * <input type="text" id="zipCode"
+      /></label>
+
+      <br /><br />
+      <button type="button" id="finishBtn">Finish</button>
+      <button type="button" id="clearBtn">Clear</button>
+
+      <div id="error-message"></div>
+    </form>
+
+    <script>
+      $(function () {
+        $("#finishBtn").click(function () {
+          let err = "";
+          let emailRe = /^[\w\.\-]+@[a-zA-Z0-9\-]+\.[a-zA-Z]{2,}$/;
+          let dateRe = /^([0-9]{1,2})[\/-]([0-9]{1,2})[\/-]([0-9]{4})$/;
+          let zipRe = /^\d{5}$/;
+
+          let email = $("#email").val().trim();
+          let birthday = $("#birthday").val().trim();
+          let zip = $("#zipCode").val().trim();
+
+          if ($("#name").val().trim() == "") err += "• Nhập họ tên.<br>";
+          if (!$("input[name='gender']").is(":checked"))
+            err += "• Chọn giới tính.<br>";
+          if (!email.match(emailRe)) err += "• Email không hợp lệ.<br>";
+          if (!birthday.match(dateRe))
+            err += "• Ngày sinh không hợp lệ (MM/DD/YYYY).<br>";
+          if ($("#address").val().trim() == "") err += "• Nhập địa chỉ.<br>";
+          if ($("#city").val().trim() == "") err += "• Nhập thành phố.<br>";
+          if ($("#region").val() == "") err += "• Chọn khu vực.<br>";
+          if (!zip.match(zipRe)) err += "• Zip code gồm 5 chữ số.<br>";
+          if (err != "") $("#error-message").html(err);
+          else {
+            $("#error-message").html("");
+            alert("Bạn đã nhập thành công!");
+          }
+        });
+
+        $("#clearBtn").click(function () {
+          $("#personalInform")[0].reset();
+          $("#error-message").empty();
+        });
+      });
+    </script>
+  </body>
+</html>

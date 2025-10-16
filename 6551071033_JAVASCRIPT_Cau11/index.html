@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+  <body>
+    <h2 class="text-center" style="color: blue">Custom File Input</h2>
+
+    <div class="custom-file-wrp">
+      <div class="filename">Ex:sample.jpg</div>
+      <div class="custom-file">
+        <label for="fileupload">Upload</label>
+        <input type="file" id="fileupload" />
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $("#fileupload").on("change", function () {
+          let file = this.files[0];
+          if (file) {
+            let fileName = file.name;
+            let extension = fileName.split(".").pop();
+            $(".filename").html(
+              `Tên file: <b>${fileName}</b><br>Phần mở rộng: <b>.${extension}</b>`
+            );
+          } else {
+            $(".filename").text("Không có file nào được chọn");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
